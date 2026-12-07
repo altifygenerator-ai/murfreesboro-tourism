@@ -74,7 +74,7 @@ export default function CraterHoursAdmissionPage() {
             name: "Crater of Diamonds Hours & Admission",
             description: metadata.description,
             url: `${site.domain}${pagePath}`,
-            dateModified: "2026-09-20",
+            dateModified: "2026-12-07",
             isPartOf: {
               "@type": "WebSite",
               name: site.name,
@@ -115,12 +115,12 @@ export default function CraterHoursAdmissionPage() {
       <section className="section bg-white/30">
         <div className="container">
           <div className="max-w-4xl">
-            <p className="hero-eyebrow">Last checked September 20, 2026</p>
+            <p className="hero-eyebrow">Last checked December 7, 2026</p>
             <h1 className="mt-3 text-5xl font-semibold leading-tight text-[color:var(--color-text)] md:text-6xl">
               Crater of Diamonds hours, admission, and tool rentals.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-[color:var(--color-muted)]">
-              This page pulls the changeable park details into one quick place so you can check the numbers before driving to Murfreesboro. Always verify the official park page before a special trip because prices, hours, closures, rentals, and seasonal services can change.
+              The diamond field opens at 8 a.m. and closes at 4 p.m. Admission is $15 for ages 13 and up, $7 for ages 6–12, and free for younger children. Planning a holiday trip? The field closes on Christmas Eve, Christmas Day, New Year’s Day, and Thanksgiving Day.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
@@ -134,6 +134,8 @@ export default function CraterHoursAdmissionPage() {
               <Link href="/crater-of-diamonds-guide" className="btn-secondary">
                 Read Full Crater Guide
               </Link>
+              <Link href="/murfreesboro-restaurants" className="btn-secondary">Where to eat after your dig</Link>
+              <Link href="/murfreesboro-cabins" className="btn-secondary">Places to stay near the park</Link>
             </div>
           </div>
         </div>
@@ -206,9 +208,9 @@ export default function CraterHoursAdmissionPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="card p-7">
               <p className="hero-eyebrow">Diamond Springs Water Park</p>
-              <h2 className="mt-2 text-3xl font-semibold text-[color:var(--color-text)]">Seasonal, not a year-round promise.</h2>
+              <h2 className="mt-2 text-3xl font-semibold text-[color:var(--color-text)]">When the water park opens</h2>
               <p className="mt-4 leading-8 text-[color:var(--color-muted)]">
-                The official park page lists the water park as seasonal from Memorial Day through Labor Day, generally 11 a.m. to 4 p.m. and closed Mondays and Tuesdays. It also warns that late-summer staffing can reduce operation to weekends. Because September 20 is after Labor Day, do not plan a 2026 fall trip around the water park unless the park says otherwise.
+                The official park page lists the water park as seasonal from Memorial Day through Labor Day, generally 11 a.m. to 4 p.m. and closed Mondays and Tuesdays. It also warns that late-summer staffing can reduce operation to weekends.
               </p>
             </div>
 

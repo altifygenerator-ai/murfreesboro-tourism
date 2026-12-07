@@ -4,6 +4,7 @@ import { site } from "@/data/site";
 type SitemapRoute = {
   path: string;
   priority: number;
+  lastModified?: Date;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
 };
 
@@ -24,6 +25,7 @@ const coreRoutes: SitemapRoute[] = [
   },
   {
     path: "/crater-of-diamonds-hours-admission",
+    lastModified: new Date("2026-12-07T00:00:00-06:00"),
     priority: 0.96,
     changeFrequency: "monthly",
   },
@@ -124,7 +126,7 @@ const routes: SitemapRoute[] = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${baseUrl}${route.path}`,
-    lastModified: contentUpdated,
+    lastModified: route.lastModified ?? contentUpdated,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
