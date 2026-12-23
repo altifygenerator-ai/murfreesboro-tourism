@@ -27,6 +27,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/murfreesboro-cabins" },
 };
 
+// Exact active same-site identities; other cards remain unmeasured.
+const measuredNames = new Set(["Cowhide Cove Recreation Area", "Crater of Diamonds State Park Campground", "Dam Area Campground and Narrows Dam", "Diamond Glamping", "Diamond Hideaway", "Diamond Oaks Inn", "Diamonds Old West Cabins", "Flamingo House Vacation Rental", "Kirby Landing Marina", "Kirby Landing Recreation Area", "Miner’s Camping & Rock Shop", "Murfreesboro RV Park", "Parker Creek Bend Cabins", "Queen of Diamonds Inn", "Samantha’s Timber Inn", "Self Creek Lodge & Marina", "Yellow Diamond Inn", "Swaha Lodge & Marina"]);
+
 const stayBusinesses = localBusinesses.filter((business) =>
   business.guideSlugs.includes("murfreesboro-cabins")
 );
@@ -297,6 +300,7 @@ export default function CabinsPage() {
             {stayBusinesses.map((business) => (
               <article
                 key={business.name}
+                data-nstp-business-name={business.name === "Swaha Lodge N Marina" ? "Swaha Lodge & Marina" : measuredNames.has(business.name) ? business.name : undefined}
                 className="card flex h-full flex-col p-6"
               >
                 <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-[color:var(--color-accent)]">

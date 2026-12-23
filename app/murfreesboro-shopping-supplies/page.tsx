@@ -24,6 +24,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/murfreesboro-shopping-supplies" },
 };
 
+// Exact active same-site identities; other cards remain unmeasured.
+const measuredNames = new Set(["Ace of Diamonds", "Caddo Antiques Gifts and More", "Ceramics by Telinga’s", "Gypsy Underground Flea Market", "Hawkins Variety Store", "Lovejoy Diamond Screens", "Murfreesboro Hardware", "Murfreesboro Mini Mall", "Southern Specialties Fine Jewelry", "The Old Store"]);
+
 const shoppingBusinesses = localBusinesses.filter(
   (business) => business.category === "shopping"
 );
@@ -251,6 +254,7 @@ export default function ShoppingSuppliesPage() {
             {shoppingBusinesses.map((business) => (
               <article
                 key={business.name}
+                data-nstp-business-name={measuredNames.has(business.name) ? business.name : undefined}
                 className="card flex h-full flex-col p-6"
               >
                 <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-[color:var(--color-accent)]">
