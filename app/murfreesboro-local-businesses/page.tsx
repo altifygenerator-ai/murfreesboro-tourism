@@ -178,7 +178,7 @@ export default async function LocalBusinessesPage() {
 
                   <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
                     {items.map((business) => (
-                      <article key={business.name} className="card flex h-full flex-col p-6">
+                      <article key={business.name} data-nstp-business-name={business.name} className="card flex h-full flex-col p-6">
                         <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-[color:var(--color-accent)]">
                           {business.type}
                         </p>
