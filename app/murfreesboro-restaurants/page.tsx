@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/murfreesboro-restaurants" },
 };
 
+// Exact active same-site identities; other cards remain unmeasured.
+const measuredNames = new Set(["Dam Grill at Swaha", "Feed Bin Café", "Lotta Bull BBQ", "Pizza Inn", "Sonic Drive-In", "Telinga's Mexican Restaurant"]);
+
 const restaurantBusinesses = localBusinesses.filter(
   (business) =>
     business.category === "food" &&
@@ -292,6 +295,7 @@ export default function RestaurantsPage() {
             {restaurantBusinesses.map((business) => (
               <article
                 key={business.name}
+                data-nstp-business-name={measuredNames.has(business.name) ? business.name : undefined}
                 className="card flex h-full flex-col p-6"
               >
                 <p className="mb-2 text-xs font-black uppercase tracking-[0.18em] text-[color:var(--color-accent)]">
