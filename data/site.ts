@@ -113,6 +113,7 @@ export const navLinks = {
       href: "/little-missouri-river-murfreesboro",
       label: "Little Missouri River",
     },
+    { href: "https://natural-state-illustrated.printify.me/", label: "Shop Arkansas" },
   ],
 
   sisterSites,

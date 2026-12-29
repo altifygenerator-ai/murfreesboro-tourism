@@ -30,6 +30,7 @@ const footerGuides = [
     href: "/murfreesboro-shopping-supplies",
     label: "Shopping & Supplies",
   },
+  { href: "https://natural-state-illustrated.printify.me/", label: "Shop Arkansas" },
 ];
 
 const footerActions = [
@@ -179,12 +180,15 @@ function FooterGroup({
       <ul className="space-y-2.5 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            <Link
-              href={link.href}
-              className="font-medium !text-white/85 transition hover:!text-white hover:underline hover:underline-offset-4"
-            >
-              {link.label}
-            </Link>
+            {link.href.startsWith("http") ? (
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className="font-medium !text-white/85 transition hover:!text-white hover:underline hover:underline-offset-4">
+                {link.label}
+              </a>
+            ) : (
+              <Link href={link.href} className="font-medium !text-white/85 transition hover:!text-white hover:underline hover:underline-offset-4">
+                {link.label}
+              </Link>
+            )}
           </li>
         ))}
       </ul>
