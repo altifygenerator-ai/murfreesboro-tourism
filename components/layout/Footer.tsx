@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ShopArkansasLink from "./ShopArkansasLink";
 import { navLinks, sisterSites, site } from "@/data/site";
 
 const footerGuides = [
@@ -180,7 +181,9 @@ function FooterGroup({
       <ul className="space-y-2.5 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            {link.href.startsWith("http") ? (
+            {link.href === "https://natural-state-illustrated.printify.me/" ? (
+              <ShopArkansasLink placement="footer" className="font-medium !text-white/85 transition hover:!text-white hover:underline hover:underline-offset-4" />
+            ) : link.href.startsWith("http") ? (
               <a href={link.href} target="_blank" rel="noopener noreferrer" className="font-medium !text-white/85 transition hover:!text-white hover:underline hover:underline-offset-4">
                 {link.label}
               </a>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ShopArkansasLink from "./ShopArkansasLink";
 import { useState } from "react";
 import { navLinks } from "@/data/site";
 
@@ -168,6 +169,10 @@ function NavItem({
   const className = mobile
     ? "block rounded-lg px-2 py-2 font-medium text-[color:var(--color-text)] hover:bg-[color:var(--color-bg)]"
     : "block px-4 py-2.5 transition hover:bg-[color:var(--color-bg)]";
+
+  if (href === "https://natural-state-illustrated.printify.me/") {
+    return <ShopArkansasLink placement={mobile ? "mobile_nav" : "desktop_nav"} onClick={onClick} className={className} />;
+  }
 
   if (isExternal) {
     return (
